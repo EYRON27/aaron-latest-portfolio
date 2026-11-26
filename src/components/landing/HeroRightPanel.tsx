@@ -1,377 +1,340 @@
 import { useState } from 'react';
 import {
-  Github, Linkedin, ArrowUpRight,
-  Briefcase, MapPin, Code2, Terminal, User, Copy, Check,
-  Sparkles, Layers, Cpu, Globe, CheckCircle2, ExternalLink,
-  CreditCard, Move
+  Copy,
+  Check,
+  CreditCard,
+  Terminal,
+  Cpu,
+  RotateCcw,
+  Move,
+  Sparkles,
 } from 'lucide-react';
-import { PERSONAL, CONTACT } from '../../data/portfolio';
+import { PERSONAL, CONTACT, CERTIFICATIONS, PROJECTS } from '../../data/portfolio';
 import { useTheme } from '../../context/ThemeContext';
 import DraggableID from '../DraggableID';
+import { getPalette } from './themeTokens';
 
 export const HeroRightPanel = () => {
   const { isDark } = useTheme();
+  const p = getPalette(isDark);
+
   const [activeTab, setActiveTab] = useState<'id' | 'code' | 'stack'>('id');
+  const [passKey, setPassKey] = useState(0);
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(CONTACT.email);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    setTimeout(() => setCopied(false), 2200);
   };
 
-  const techBadges = [
-    { name: 'React', color: '#61dafb', bg: 'rgba(97, 218, 251, 0.12)', border: 'rgba(97, 218, 251, 0.3)' },
-    { name: 'TypeScript', color: '#3178c6', bg: 'rgba(49, 120, 198, 0.12)', border: 'rgba(49, 120, 198, 0.3)' },
-    { name: 'Next.js', color: '#ffffff', bg: 'rgba(255, 255, 255, 0.12)', border: 'rgba(255, 255, 255, 0.25)' },
-    { name: 'Tailwind CSS', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.12)', border: 'rgba(56, 189, 248, 0.3)' },
-    { name: 'AI Workflows', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.12)', border: 'rgba(245, 158, 11, 0.3)' },
-    { name: 'Node.js', color: '#22c55e', bg: 'rgba(34, 197, 94, 0.12)', border: 'rgba(34, 197, 94, 0.3)' },
-    { name: 'Figma UI/UX', color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.12)', border: 'rgba(244, 63, 94, 0.3)' },
-    { name: 'Python', color: '#eab308', bg: 'rgba(234, 179, 8, 0.12)', border: 'rgba(234, 179, 8, 0.3)' },
+  const stackMatrix = [
+    { name: 'React & Next.js', tier: 'Core UI', level: 'Production' },
+    { name: 'TypeScript', tier: 'Language', level: 'Strict' },
+    { name: 'AI Workflows', tier: 'FlyRank AI', level: 'Active' },
+    { name: 'Tailwind CSS', tier: 'Design Sys', level: 'Expert' },
+    { name: 'Node & Express', tier: 'Backend', level: 'Full-Stack' },
+    { name: 'Figma UX/UI', tier: 'Google Cert', level: 'Systems' },
+    { name: 'Flutter & Dart', tier: 'Mobile', level: 'Cross-Plat' },
+    { name: 'Supabase / SQL', tier: 'Data', level: 'Relational' },
   ];
 
   return (
     <div
+      className="relative flex flex-col items-center justify-center px-5 sm:px-8 lg:px-10 py-10 overflow-hidden"
       style={{
         background: isDark
-          ? 'linear-gradient(150deg, #060910 0%, #0a0f1d 50%, #0d1424 100%)'
-          : 'linear-gradient(150deg, #faf8f5 0%, #f4eee4 50%, #ebe3d6 100%)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        position: 'relative',
-        minHeight: 'calc(100vh - 64px)',
-        overflow: 'hidden',
-        padding: '36px 24px',
-        transition: 'background 0.3s ease',
+          ? 'radial-gradient(circle at 50% 35%, rgba(240,154,54,0.09) 0%, rgba(10,10,12,0) 60%)'
+          : 'radial-gradient(circle at 50% 35%, rgba(201,111,18,0.1) 0%, rgba(246,244,239,0) 62%)',
       }}
     >
-      {/* ── Ambient Glow Background ── */}
+      {/* Blueprint Dot Matrix */}
       <div
+        className="absolute inset-0 pointer-events-none"
         style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: 580,
-          height: 580,
-          borderRadius: '50%',
-          background: isDark
-            ? 'radial-gradient(circle, rgba(245,158,11,0.16) 0%, rgba(139,92,246,0.1) 40%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(245,158,11,0.18) 0%, rgba(249,115,22,0.08) 40%, transparent 70%)',
-          filter: 'blur(45px)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
           backgroundImage: isDark
-            ? 'radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)'
-            : 'radial-gradient(circle, rgba(15,23,42,0.06) 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
-          zIndex: 0,
-          pointerEvents: 'none',
+            ? 'radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px)'
+            : 'radial-gradient(circle, rgba(20,20,19,0.09) 1px, transparent 1px)',
+          backgroundSize: '26px 26px',
+          maskImage: 'radial-gradient(ellipse 75% 75% at 50% 50%, black 40%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 75% 75% at 50% 50%, black 40%, transparent 100%)',
         }}
       />
 
-      {/* ── Architectural Studio Console Card ── */}
+      {/* Architectural Museum Specimen Pedestal */}
       <div
+        className={`relative z-10 w-full max-w-[430px] rounded-3xl transition-all duration-300 ${
+          activeTab === 'id' ? 'overflow-visible' : 'overflow-hidden'
+        }`}
         style={{
-          position: 'relative',
-          zIndex: 2,
-          width: '100%',
-          maxWidth: 440,
-          background: isDark
-            ? 'rgba(11, 16, 28, 0.92)'
-            : 'rgba(255, 255, 255, 0.96)',
-          borderRadius: 20,
-          border: isDark
-            ? '1px solid rgba(255,255,255,0.12)'
-            : '1px solid rgba(226, 232, 240, 0.95)',
+          background: isDark ? 'rgba(17, 17, 20, 0.88)' : 'rgba(255, 255, 255, 0.92)',
+          border: `1px solid ${p.borderStrong}`,
+          backdropFilter: 'blur(20px)',
           boxShadow: isDark
-            ? '0 28px 70px rgba(0, 0, 0, 0.65), 0 0 35px rgba(245,158,11,0.08), inset 0 1px 0 rgba(255,255,255,0.1)'
-            : '0 24px 50px rgba(15, 23, 42, 0.1), 0 0 25px rgba(245,158,11,0.06), inset 0 1px 0 rgba(255,255,255,0.9)',
-          backdropFilter: 'blur(24px)',
-          overflow: 'hidden',
-          color: isDark ? '#fff' : '#0f172a',
-          transition: 'all 0.3s ease',
+            ? '0 32px 80px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255,255,255,0.06)'
+            : '0 28px 70px -24px rgba(20, 20, 19, 0.14), inset 0 1px 0 rgba(255,255,255,0.9)',
         }}
       >
-        {/* Corner Crosshairs */}
-        <span style={{ position: 'absolute', top: 6, left: 6, fontSize: '0.6rem', color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.15)', pointerEvents: 'none' }}>+</span>
-        <span style={{ position: 'absolute', top: 6, right: 6, fontSize: '0.6rem', color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.15)', pointerEvents: 'none' }}>+</span>
-
-        {/* Card Header with Controls & Navigation Tabs */}
+        {/* Top Architectural Specimen Bar */}
         <div
+          className="px-5 py-3.5 rounded-t-3xl flex items-center justify-between gap-2"
           style={{
-            padding: '12px 18px',
-            background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(241, 245, 249, 0.75)',
-            borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 8,
+            borderBottom: `1px solid ${p.border}`,
+            background: p.bgSubtle,
           }}
         >
-          {/* Mac Window Dots & Status */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#ef4444', opacity: 0.85 }} />
-            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#f59e0b', opacity: 0.85 }} />
-            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#10b981', opacity: 0.85 }} />
+          <div className="flex items-center gap-2">
             <span
-              style={{
-                fontSize: '0.62rem',
-                fontFamily: "'Fira Code', 'Consolas', monospace",
-                fontWeight: 800,
-                color: isDark ? '#94a3b8' : '#64748b',
-                marginLeft: 4,
-                letterSpacing: '0.06em',
-              }}
+              className="w-2 h-2 rounded-full"
+              style={{ background: p.accent, boxShadow: `0 0 10px ${p.accent}` }}
+            />
+            <span
+              className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: p.inkSecondary }}
             >
-              CONSOLE // AARON.DEV
+              {activeTab === 'id'
+                ? 'Artifact // 01 · Interactive Pass'
+                : activeTab === 'code'
+                  ? 'Artifact // 02 · dossier.ts'
+                  : 'Artifact // 03 · Core Stack'}
             </span>
           </div>
 
-          {/* Interactive Mode Tabs */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-            {[
-              { key: 'id', label: '3D Pass', icon: <CreditCard size={11} /> },
-              { key: 'code', label: 'spec.ts', icon: <Terminal size={11} /> },
-              { key: 'stack', label: 'Stack', icon: <Cpu size={11} /> },
-            ].map((tab) => {
-              const isActive = activeTab === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  onClick={() => setActiveTab(tab.key as any)}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 4,
-                    padding: '4px 9px',
-                    borderRadius: 6,
-                    fontSize: '0.68rem',
-                    fontWeight: isActive ? 800 : 600,
-                    color: isActive
-                      ? '#fff'
-                      : isDark
-                      ? '#94a3b8'
-                      : '#64748b',
-                    background: isActive
-                      ? '#f59e0b'
-                      : 'transparent',
-                    border: 'none',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  {tab.icon}
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          {activeTab === 'id' ? (
+            <button
+              onClick={() => setPassKey((k) => k + 1)}
+              className="inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-wider px-2 py-1 rounded-md transition-colors"
+              style={{
+                background: 'transparent',
+                border: `1px solid ${p.border}`,
+                color: p.inkMuted,
+                cursor: 'pointer',
+              }}
+              title="Re-center 3D Pass"
+            >
+              <RotateCcw size={10} />
+              <span>Reset</span>
+            </button>
+          ) : (
+            <span className="font-mono-tech text-[10px]" style={{ color: p.inkMuted }}>
+              v2026.4
+            </span>
+          )}
         </div>
 
-        {/* ── Tab 1: Interactive 3D Draggable ID Pass ── */}
-        {activeTab === 'id' && (
-          <div
-            style={{
-              padding: '16px 20px 24px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              position: 'relative',
-              minHeight: 380,
-            }}
+        {/* Main Pedestal Stage */}
+        <div className="relative min-h-[430px] flex flex-col justify-center">
+          {/* Corner Registration Marks */}
+          <span
+            className="absolute top-3 left-3.5 font-mono-tech text-[11px] pointer-events-none select-none"
+            style={{ color: p.borderStrong }}
           >
-            {/* Interactive Notice Bar */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                fontSize: '0.66rem',
-                fontFamily: "'Fira Code', 'Consolas', monospace",
-                color: isDark ? '#94a3b8' : '#64748b',
-                background: isDark ? 'rgba(255, 255, 255, 0.03)' : '#f8fafc',
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid #e2e8f0',
-                padding: '3px 10px',
-                borderRadius: 99,
-                marginBottom: 6,
-              }}
-            >
-              <Move size={10} style={{ color: '#f59e0b' }} />
-              <span>Interactive 3D Pass — Grab & Drag</span>
-            </div>
-
-            {/* Draggable 3D ID Component */}
-            <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginTop: 2 }}>
-              <DraggableID
-                photoSrc={PERSONAL.photo}
-                name={PERSONAL.name}
-                role="Front-End AI Engineer"
-                school="Quezon City University"
-                idNumber="23-2301"
-              />
-            </div>
-          </div>
-        )}
-
-        {/* ── Tab 2: Syntax Highlighted Spec Terminal (`spec.ts`) ── */}
-        {activeTab === 'code' && (
-          <div
-            style={{
-              padding: '18px 20px',
-              fontFamily: "'Fira Code', 'Consolas', monospace",
-              fontSize: '0.76rem',
-              lineHeight: 1.65,
-              background: isDark ? '#080c14' : '#0f172a',
-              color: '#f8fafc',
-              overflowX: 'auto',
-            }}
+            ┌
+          </span>
+          <span
+            className="absolute top-3 right-3.5 font-mono-tech text-[11px] pointer-events-none select-none"
+            style={{ color: p.borderStrong }}
           >
-            <div style={{ color: '#64748b', marginBottom: 6 }}>// Architectural System Spec</div>
-            <div>
-              <span style={{ color: '#f43f5e' }}>const</span> <span style={{ color: '#38bdf8' }}>aaronCanada</span>:{' '}
-              <span style={{ color: '#fbbf24' }}>Developer</span> = &#123;
-            </div>
-            <div style={{ paddingLeft: 16 }}>
-              <span style={{ color: '#94a3b8' }}>role</span>:{' '}
-              <span style={{ color: '#4ade80' }}>'Front-End AI Engineer'</span>,
-            </div>
-            <div style={{ paddingLeft: 16 }}>
-              <span style={{ color: '#94a3b8' }}>company</span>:{' '}
-              <span style={{ color: '#4ade80' }}>'FlyRank AI'</span>,
-            </div>
-            <div style={{ paddingLeft: 16 }}>
-              <span style={{ color: '#94a3b8' }}>education</span>:{' '}
-              <span style={{ color: '#4ade80' }}>'BSIT @ Quezon City University'</span>,
-            </div>
-            <div style={{ paddingLeft: 16 }}>
-              <span style={{ color: '#94a3b8' }}>coreStack</span>: [
-              <span style={{ color: '#60a5fa' }}>'React'</span>,{' '}
-              <span style={{ color: '#60a5fa' }}>'TypeScript'</span>,{' '}
-              <span style={{ color: '#60a5fa' }}>'Next.js'</span>,{' '}
-              <span style={{ color: '#60a5fa' }}>'Python'</span>],
-            </div>
-            <div style={{ paddingLeft: 16 }}>
-              <span style={{ color: '#94a3b8' }}>mission</span>:{' '}
-              <span style={{ color: '#f59e0b' }}>'Building Autonomous AI Experiences'</span>,
-            </div>
-            <div style={{ paddingLeft: 16 }}>
-              <span style={{ color: '#94a3b8' }}>status</span>:{' '}
-              <span style={{ color: '#34d399' }}>'Ready for Commission'</span>
-            </div>
-            <div>&#125;;</div>
+            ┐
+          </span>
+          <span
+            className="absolute bottom-3 left-3.5 font-mono-tech text-[11px] pointer-events-none select-none"
+            style={{ color: p.borderStrong }}
+          >
+            └
+          </span>
+          <span
+            className="absolute bottom-3 right-3.5 font-mono-tech text-[11px] pointer-events-none select-none"
+            style={{ color: p.borderStrong }}
+          >
+            ┘
+          </span>
 
-            {/* One-Click Copy Email Bar inside Terminal */}
-            <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-              <button
-                onClick={handleCopyEmail}
+          {/* TAB 1: Interactive 3D Draggable QCU Pass */}
+          {activeTab === 'id' && (
+            <div className="px-5 pt-4 pb-6 flex flex-col items-center justify-center animate-kinetic-in">
+              <div
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono-tech text-[10px] uppercase tracking-[0.12em] mb-1"
                 style={{
-                  width: '100%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '9px 12px',
-                  borderRadius: 8,
-                  background: 'rgba(245,158,11,0.12)',
-                  border: '1px solid rgba(245,158,11,0.35)',
-                  cursor: 'pointer',
-                  color: '#fbbf24',
-                  fontFamily: "'Fira Code', 'Consolas', monospace",
-                  fontSize: '0.74rem',
-                  transition: 'all 0.2s',
+                  background: p.bgSubtle,
+                  border: `1px solid ${p.border}`,
+                  color: p.inkMuted,
                 }}
               >
-                <span>&gt; copyEmail({CONTACT.email})</span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontWeight: 700 }}>
-                  {copied ? (
-                    <>
-                      <Check size={11} style={{ color: '#22c55e' }} />
-                      <span style={{ color: '#22c55e' }}>COPIED!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={11} />
-                      <span>EXEC</span>
-                    </>
-                  )}
-                </span>
-              </button>
-            </div>
-          </div>
-        )}
+                <Move size={10} style={{ color: p.accent }} />
+                <span>Grab, Tilt &amp; Swing 3D Pass</span>
+              </div>
 
-        {/* ── Tab 3: Core Architecture Stack ── */}
-        {activeTab === 'stack' && (
-          <div style={{ padding: '20px 22px' }}>
-            <div
-              style={{
-                fontSize: '0.68rem',
-                fontFamily: "'Fira Code', 'Consolas', monospace",
-                fontWeight: 800,
-                color: isDark ? '#94a3b8' : '#64748b',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                marginBottom: 12,
-              }}
-            >
-              PRIMARY PROFICIENCIES & RUNTIMES
+              <div className="flex justify-center w-full">
+                <DraggableID
+                  key={passKey}
+                  photoSrc={PERSONAL.photo}
+                  name={PERSONAL.name}
+                  role="Front-End AI Engineer"
+                  school="Quezon City University"
+                  idNumber="23-2301"
+                />
+              </div>
             </div>
+          )}
+
+          {/* TAB 2: TypeScript Profile Dossier */}
+          {activeTab === 'code' && (
             <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: 10,
-              }}
+              className="p-6 font-mono-tech text-[12px] leading-[1.75] animate-kinetic-in"
+              style={{ color: p.ink }}
             >
-              {techBadges.map((badge) => (
-                <div
-                  key={badge.name}
+              <div className="mb-3" style={{ color: p.inkMuted }}>
+                {`// Engineered profile · ${PERSONAL.location}`}
+              </div>
+              <div>
+                <span style={{ color: '#e879f9' }}>export const</span>{' '}
+                <span style={{ color: p.accent }}>aaron</span>
+                <span style={{ color: p.inkMuted }}>: EngineerDossier = &#123;</span>
+              </div>
+              <div className="pl-4">
+                <span style={{ color: p.inkMuted }}>role:</span>{' '}
+                <span style={{ color: p.emerald }}>&apos;Front-End AI Engineer&apos;</span>,
+              </div>
+              <div className="pl-4">
+                <span style={{ color: p.inkMuted }}>company:</span>{' '}
+                <span style={{ color: p.emerald }}>&apos;FlyRank AI&apos;</span>,
+              </div>
+              <div className="pl-4">
+                <span style={{ color: p.inkMuted }}>university:</span>{' '}
+                <span style={{ color: p.emerald }}>&apos;QCU · BSIT&apos;</span>,
+              </div>
+              <div className="pl-4">
+                <span style={{ color: p.inkMuted }}>shippedSystems:</span>{' '}
+                <span style={{ color: p.accent }}>{PROJECTS.length + 2}</span>,
+              </div>
+              <div className="pl-4">
+                <span style={{ color: p.inkMuted }}>credentials:</span>{' '}
+                <span style={{ color: p.accent }}>{CERTIFICATIONS.length}</span>,
+              </div>
+              <div className="pl-4">
+                <span style={{ color: p.inkMuted }}>stack:</span> [
+                <span style={{ color: '#60a5fa' }}>&apos;React&apos;</span>,{' '}
+                <span style={{ color: '#60a5fa' }}>&apos;TS&apos;</span>,{' '}
+                <span style={{ color: '#60a5fa' }}>&apos;Next.js&apos;</span>,{' '}
+                <span style={{ color: '#60a5fa' }}>&apos;AI&apos;</span>],
+              </div>
+              <div className="pl-4">
+                <span style={{ color: p.inkMuted }}>availability:</span>{' '}
+                <span style={{ color: p.emerald }}>&apos;Open for high-impact roles&apos;</span>,
+              </div>
+              <div style={{ color: p.inkMuted }}>&#125;;</div>
+
+              <div className="mt-6 pt-4" style={{ borderTop: `1px solid ${p.border}` }}>
+                <button
+                  onClick={handleCopyEmail}
+                  className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-[11px] font-semibold transition-all"
                   style={{
-                    padding: '9px 12px',
-                    borderRadius: 8,
-                    background: isDark ? badge.bg : '#f8fafc',
-                    border: `1px solid ${badge.border}`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    transition: 'transform 0.2s',
+                    background: copied ? p.emeraldSoft : p.accentSoft,
+                    border: `1px solid ${copied ? p.emerald : p.accentBorder}`,
+                    color: copied ? p.emerald : p.accent,
+                    cursor: 'pointer',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.transform = 'translateY(-2px)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.transform = '')}
                 >
-                  <span
+                  <span className="truncate">&gt; copy({CONTACT.email})</span>
+                  <span className="inline-flex items-center gap-1 shrink-0">
+                    {copied ? <Check size={12} /> : <Copy size={12} />}
+                    <span>{copied ? 'COPIED' : 'RUN'}</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 3: Core Stack Telemetry */}
+          {activeTab === 'stack' && (
+            <div className="p-6 space-y-4 animate-kinetic-in">
+              <div className="flex items-center justify-between">
+                <span
+                  className="font-mono-tech text-[10px] uppercase tracking-[0.16em]"
+                  style={{ color: p.inkMuted }}
+                >
+                  Production Proficiencies
+                </span>
+                <span
+                  className="inline-flex items-center gap-1 font-mono-tech text-[10px]"
+                  style={{ color: p.accent }}
+                >
+                  <Sparkles size={10} /> 8 Core Domains
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                {stackMatrix.map((item) => (
+                  <div
+                    key={item.name}
+                    className="p-3 rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
                     style={{
-                      fontSize: '0.74rem',
-                      fontWeight: 700,
-                      color: isDark ? '#f8fafc' : '#0f172a',
+                      background: p.bgSubtle,
+                      border: `1px solid ${p.border}`,
                     }}
                   >
-                    {badge.name}
-                  </span>
-                  <span
-                    style={{
-                      width: 6,
-                      height: 6,
-                      borderRadius: '50%',
-                      background: badge.color,
-                      boxShadow: `0 0 8px ${badge.color}`,
-                    }}
-                  />
-                </div>
-              ))}
+                    <div className="text-xs font-bold" style={{ color: p.ink }}>
+                      {item.name}
+                    </div>
+                    <div className="mt-1 flex items-center justify-between font-mono-tech text-[10px]">
+                      <span style={{ color: p.inkMuted }}>{item.tier}</span>
+                      <span style={{ color: p.accent }}>{item.level}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div
+                className="p-3 rounded-xl flex items-center justify-between font-mono-tech text-[11px]"
+                style={{
+                  background: p.accentSoft,
+                  border: `1px solid ${p.accentBorder}`,
+                  color: p.ink,
+                }}
+              >
+                <span>Current Focus</span>
+                <span className="font-semibold" style={{ color: p.accent }}>
+                  Autonomous AI UIs
+                </span>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
+
+        {/* Bottom Segmented Specimen Switcher */}
+        <div
+          className="p-2 rounded-b-3xl grid grid-cols-3 gap-1.5"
+          style={{
+            borderTop: `1px solid ${p.border}`,
+            background: p.bgSubtle,
+          }}
+        >
+          {[
+            { key: 'id' as const, label: '3D Pass', icon: <CreditCard size={12} /> },
+            { key: 'code' as const, label: 'dossier.ts', icon: <Terminal size={12} /> },
+            { key: 'stack' as const, label: 'Stack', icon: <Cpu size={12} /> },
+          ].map((tab) => {
+            const active = activeTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                onClick={() => setActiveTab(tab.key)}
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200"
+                style={{
+                  background: active ? p.accent : 'transparent',
+                  color: active ? p.accentInk : p.inkSecondary,
+                  border: 'none',
+                  cursor: 'pointer',
+                }}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

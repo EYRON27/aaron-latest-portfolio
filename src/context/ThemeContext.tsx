@@ -19,22 +19,22 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       try {
         return JSON.parse(saved);
       } catch {
-        return false;
+        return true;
       }
     }
-    return false;
+    return true;
   });
 
   useEffect(() => {
     localStorage.setItem('darkMode', JSON.stringify(isDark));
     if (isDark) {
       document.documentElement.classList.add('dark');
-      document.body.style.backgroundColor = '#090d16';
-      document.body.style.color = '#f8fafc';
+      document.body.style.backgroundColor = '#0a0a0c';
+      document.body.style.color = '#f5f3ee';
     } else {
       document.documentElement.classList.remove('dark');
-      document.body.style.backgroundColor = '#ffffff';
-      document.body.style.color = '#0f172a';
+      document.body.style.backgroundColor = '#f6f4ef';
+      document.body.style.color = '#141413';
     }
   }, [isDark]);
 
