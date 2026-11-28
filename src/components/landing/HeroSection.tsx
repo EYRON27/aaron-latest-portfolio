@@ -29,14 +29,6 @@ export function HeroSection() {
       color: '#8b5cf6',
       pct: 90,
     },
-    {
-      code: '03',
-      label: 'AI-Integrated Architecture',
-      num: 100,
-      suffix: '%',
-      color: '#10b981',
-      pct: 100,
-    },
   ];
 
   return (
@@ -157,8 +149,8 @@ export function HeroSection() {
             <HeroRightPanel />
           </div>
 
-          {/* Right Rail: Vertical Telemetry Gauges (9+, 15+, 100%) */}
-          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+          {/* Right Rail: Vertical Telemetry Gauges (9+, 15+) */}
+          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
             {metrics.map((item) => (
               <SpotlightCard
                 key={item.label}
