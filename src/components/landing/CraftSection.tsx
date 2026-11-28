@@ -1,345 +1,275 @@
 import { useState } from 'react';
-import {
-  Cpu,
-  Layers,
-  Globe,
-  Smartphone,
-  ArrowUpRight,
-  CheckCircle2,
-} from 'lucide-react';
-import { SKILL_CATEGORIES } from '../../data/portfolio';
+import { Code2, Layers, Smartphone, Globe, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { SKILL_CATEGORIES, PROJECTS } from '../../data/portfolio';
 import { useTheme } from '../../context/ThemeContext';
 import { getPalette } from './themeTokens';
+import { SpotlightCard } from './SpotlightCard';
 
-interface Discipline {
-  num: string;
-  title: string;
-  tagline: string;
-  description: string;
-  icon: React.ReactNode;
-  deliverables: string[];
-  tools: string[];
-  proof: { label: string; href: string };
-  countLabel: string;
-}
-
-const DISCIPLINES: Discipline[] = [
+const SERVICES = [
   {
     num: '01',
-    title: 'AI-Driven Frontend Engineering',
-    tagline: 'Interfaces built for autonomous workflows & speed',
-    description:
-      'Architecting reactive, type-safe frontends that weave LLM capabilities, streaming outputs, and automation dashboards into calm, high-conversion user experiences.',
-    icon: <Cpu size={18} />,
-    deliverables: [
-      'Component architectures in React, Next.js & TypeScript',
-      'Streaming AI interfaces, copilots & growth dashboards',
-      'Micro-interactions, motion choreography & accessibility',
-    ],
-    tools: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'AI Workflows'],
-    proof: { label: 'FlyRank AI · Autopilot UI', href: '#works' },
-    countLabel: 'Core Specialty',
+    icon: <Code2 size={20} />,
+    label: 'Web Dev',
+    count: 6,
+    color: '#f59e0b',
+    relatedCategory: 'Frontend',
+    sampleProjects: ['Schatzies Events', 'Algorithm Portfolio', 'RL Phil Construction'],
   },
   {
     num: '02',
-    title: 'Product UI/UX & Design Systems',
-    tagline: 'Google-certified UX rigor from wireframe to token',
-    description:
-      'Turning ambiguous requirements into structured user journeys, interactive Figma prototypes, and scalable design token systems that look unmistakable in dark and light mode.',
-    icon: <Layers size={18} />,
-    deliverables: [
-      'UX research, information architecture & rapid wireframing',
-      'High-fidelity interactive prototypes & responsive grids',
-      'Reusable token-driven component libraries',
-    ],
-    tools: ['Figma', 'Google UX Process', 'Design Tokens', 'Prototyping'],
-    proof: { label: 'Schatzies Events · Live Site', href: 'https://www.schatziesevents.com/' },
-    countLabel: 'Google Certified',
+    icon: <Layers size={20} />,
+    label: 'UI/UX',
+    count: 3,
+    color: '#8b5cf6',
+    relatedCategory: 'Tools',
+    sampleProjects: ['Schatzies Events', 'Algorithm Portfolio'],
   },
   {
     num: '03',
-    title: 'Full-Stack Web Applications',
-    tagline: 'End-to-end systems engineered for real users',
-    description:
-      'Building complete web platforms with real-time Socket.IO collaboration, structured REST APIs, Clean Architecture backends, and reliable relational or Firebase data layers.',
-    icon: <Globe size={18} />,
-    deliverables: [
-      'Real-time workspaces with WebSockets & live rooms',
-      'Node.js / Express & ASP.NET Core MVC API backends',
-      'Schema modeling in Prisma, MySQL, MSSQL & Supabase',
-    ],
-    tools: ['Node.js', 'Express', 'Prisma', 'Socket.IO', 'Supabase', 'SQL'],
-    proof: { label: 'SyncStudy · Live Platform', href: 'https://sync-study-ten.vercel.app/' },
-    countLabel: '4+ Shipped Apps',
+    icon: <Smartphone size={20} />,
+    label: 'Mobile',
+    count: 1,
+    color: '#06b6d4',
+    relatedCategory: 'Frontend',
+    sampleProjects: ['LinguaLink'],
   },
   {
     num: '04',
-    title: 'Cross-Platform Mobile Craft',
-    tagline: 'Native-feeling mobile products powered by Flutter',
-    description:
-      'Developing fast, intuitive mobile apps integrating camera OCR, real-time translation pipelines, and custom algorithmic features backed by Firebase.',
-    icon: <Smartphone size={18} />,
-    deliverables: [
-      'Flutter & Dart responsive cross-platform UIs',
-      'On-device OCR, translation & gamified learning flows',
-      'Firebase auth, cloud persistence & custom algorithms',
-    ],
-    tools: ['Flutter', 'Dart', 'React Native', 'Firebase', 'Trie / Levenshtein'],
-    proof: { label: 'LinguaLink · GitHub Repo', href: 'https://github.com/Uryegedon/smarttranslate' },
-    countLabel: 'Mobile + AI',
+    icon: <Globe size={20} />,
+    label: 'Full-Stack',
+    count: 2,
+    color: '#10b981',
+    relatedCategory: 'Backend',
+    sampleProjects: ['SyncStudy', 'AarvieveLifeSync', 'MySuperSystem2025'],
   },
 ];
 
 export const CraftSection = () => {
   const { isDark } = useTheme();
   const p = getPalette(isDark);
-  const [activeIdx, setActiveIdx] = useState(0);
 
-  const active = DISCIPLINES[activeIdx];
+  const [expandedIdx, setExpandedIdx] = useState(0);
+  const [activeSkillCat, setActiveSkillCat] = useState<string>('All');
+
+  const visibleSkillCats =
+    activeSkillCat === 'All'
+      ? SKILL_CATEGORIES
+      : SKILL_CATEGORIES.filter((c) => c.title === activeSkillCat);
 
   return (
     <section
       id="services"
-      className="relative py-20 lg:py-28"
+      className="relative py-20 lg:py-24"
       style={{
-        background: p.bgElevated,
+        background: p.bg,
         borderBottom: `1px solid ${p.border}`,
       }}
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
         {/* Section Header */}
-        <div
-          className="flex flex-wrap items-end justify-between gap-4 pb-8 mb-12"
-          style={{ borderBottom: `1px solid ${p.border}` }}
-        >
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] mb-2" style={{ color: p.accent }}>
-              03 / Craft &amp; Capabilities
+            <div className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.2em] mb-2" style={{ color: p.accent }}>
+              03 // What I Do
             </div>
             <h2
               className="m-0 font-extrabold tracking-tight"
               style={{
-                fontSize: 'clamp(2rem, 3.8vw, 3.3rem)',
+                fontSize: 'clamp(2rem, 3.8vw, 3.2rem)',
                 lineHeight: 1.05,
                 letterSpacing: '-0.04em',
                 color: p.ink,
               }}
             >
-              How I turn ideas into{' '}
+              How Can I{' '}
               <span className="font-editorial italic font-normal" style={{ color: p.accent }}>
-                shipped systems.
+                Help?
               </span>
             </h2>
           </div>
 
           <a
-            href="#projects"
-            className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-wider"
-            style={{ color: p.accent, textDecoration: 'none' }}
+            href="#works"
+            className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full"
+            style={{
+              background: p.bgElevated,
+              border: `1px solid ${p.borderStrong}`,
+              color: p.accent,
+              textDecoration: 'none',
+            }}
           >
-            <span>Explore Case Studies</span>
-            <ArrowUpRight size={14} />
+            <span>View All Work</span>
+            <ExternalLink size={12} />
           </a>
         </div>
 
-        {/* Interactive Split Capability Explorer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16">
-          {/* Left Selector List */}
-          <div className="lg:col-span-6 flex flex-col gap-3">
-            {DISCIPLINES.map((d, idx) => {
-              const selected = idx === activeIdx;
-              return (
-                <button
-                  key={d.num}
-                  onClick={() => setActiveIdx(idx)}
-                  onMouseEnter={() => setActiveIdx(idx)}
-                  className="w-full text-left p-5 rounded-2xl transition-all duration-200 flex items-start gap-4"
-                  style={{
-                    background: selected ? p.bg : 'transparent',
-                    border: `1px solid ${selected ? p.accentBorder : p.border}`,
-                    cursor: 'pointer',
-                    boxShadow: selected
-                      ? isDark
-                        ? '0 16px 36px -20px rgba(240,154,54,0.35)'
-                        : '0 14px 32px -18px rgba(20,20,19,0.12)'
-                      : 'none',
-                  }}
-                >
+        {/* ── KINETIC EXPANDING HORIZONTAL ACCORDION SLATS ── */}
+        <div className="flex flex-col lg:flex-row gap-3.5 lg:h-[310px]">
+          {SERVICES.map((s, idx) => {
+            const isOpen = idx === expandedIdx;
+            const matchingCategory = SKILL_CATEGORIES.find((c) => c.title === s.relatedCategory);
+            const matchingProjects = PROJECTS.filter((proj) =>
+              s.sampleProjects.includes(proj.title)
+            );
+
+            return (
+              <div
+                key={s.label}
+                onMouseEnter={() => setExpandedIdx(idx)}
+                onClick={() => setExpandedIdx(idx)}
+                className="rounded-3xl p-6 flex flex-col justify-between cursor-pointer overflow-hidden relative"
+                style={{
+                  flex: isOpen ? '2.8 1 0%' : '1 1 0%',
+                  transition: 'flex 0.48s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease',
+                  background: isOpen
+                    ? isDark
+                      ? `linear-gradient(145deg, ${s.color}16 0%, ${p.bgElevated} 60%)`
+                      : `linear-gradient(145deg, ${s.color}12 0%, ${p.bgElevated} 65%)`
+                    : p.bgElevated,
+                  border: `1px solid ${isOpen ? `${s.color}65` : p.border}`,
+                  minHeight: isOpen ? 260 : 120,
+                }}
+              >
+                {/* Top Index + Icon */}
+                <div className="flex items-center justify-between gap-2">
                   <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors"
+                    className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
                     style={{
-                      background: selected ? p.accentSoft : p.bgSubtle,
-                      color: selected ? p.accent : p.inkMuted,
-                      border: `1px solid ${selected ? p.accentBorder : p.border}`,
+                      background: `${s.color}1d`,
+                      color: s.color,
+                      border: `1px solid ${s.color}38`,
                     }}
                   >
-                    {d.icon}
+                    {s.icon}
                   </div>
-
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span
-                        className="font-mono-tech text-[10px] uppercase tracking-[0.16em]"
-                        style={{ color: selected ? p.accent : p.inkMuted }}
-                      >
-                        /{d.num} · {d.countLabel}
-                      </span>
-                      <ArrowUpRight
-                        size={14}
-                        style={{
-                          color: selected ? p.accent : p.inkMuted,
-                          transform: selected ? 'translate(2px, -2px)' : 'none',
-                          transition: 'transform 0.2s ease',
-                        }}
-                      />
-                    </div>
-                    <div className="text-base font-bold" style={{ color: p.ink }}>
-                      {d.title}
-                    </div>
-                    <div className="text-xs mt-0.5" style={{ color: p.inkSecondary }}>
-                      {d.tagline}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right Live Blueprint Specification Card */}
-          <div
-            key={active.num}
-            className="lg:col-span-6 p-7 sm:p-9 rounded-3xl flex flex-col justify-between gap-8 animate-kinetic-in"
-            style={{
-              background: p.bg,
-              border: `1px solid ${p.borderStrong}`,
-            }}
-          >
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <span
-                  className="font-mono-tech text-[11px] uppercase tracking-[0.18em] px-3 py-1 rounded-full"
-                  style={{
-                    background: p.accentSoft,
-                    border: `1px solid ${p.accentBorder}`,
-                    color: p.accent,
-                  }}
-                >
-                  Specification // {active.num}
-                </span>
-                <span className="font-mono-tech text-[11px]" style={{ color: p.inkMuted }}>
-                  {active.countLabel}
-                </span>
-              </div>
-
-              <div>
-                <h3
-                  className="m-0 text-2xl sm:text-3xl font-extrabold tracking-tight mb-3"
-                  style={{ color: p.ink, letterSpacing: '-0.03em' }}
-                >
-                  {active.title}
-                </h3>
-                <p className="m-0 text-sm sm:text-[15px] leading-[1.75]" style={{ color: p.inkSecondary }}>
-                  {active.description}
-                </p>
-              </div>
-
-              <div className="space-y-3 pt-2">
-                <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em]" style={{ color: p.inkMuted }}>
-                  Key Deliverables
-                </div>
-                {active.deliverables.map((item) => (
-                  <div key={item} className="flex items-start gap-2.5 text-sm" style={{ color: p.ink }}>
-                    <CheckCircle2 size={15} className="mt-0.5 shrink-0" style={{ color: p.accent }} />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-5 pt-6" style={{ borderTop: `1px solid ${p.border}` }}>
-              <div className="flex flex-wrap gap-2">
-                {active.tools.map((tool) => (
                   <span
-                    key={tool}
-                    className="px-3 py-1 rounded-lg font-mono-tech text-[11px] font-medium"
-                    style={{
-                      background: p.bgElevated,
-                      border: `1px solid ${p.border}`,
-                      color: p.inkSecondary,
-                    }}
+                    className="font-mono-tech text-xs font-bold"
+                    style={{ color: isOpen ? s.color : p.inkMuted }}
                   >
-                    {tool}
+                    /{s.num}
                   </span>
-                ))}
-              </div>
+                </div>
 
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em]" style={{ color: p.inkMuted }}>
-                  Featured Proof
-                </span>
-                <a
-                  href={active.proof.href}
-                  target={active.proof.href.startsWith('http') ? '_blank' : undefined}
-                  rel={active.proof.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold"
-                  style={{ color: p.accent, textDecoration: 'none' }}
-                >
-                  <span>{active.proof.label}</span>
-                  <ArrowUpRight size={13} />
-                </a>
+                {/* Middle Expanded Proof Content */}
+                {isOpen && (
+                  <div className="my-4 space-y-3 animate-kinetic-in">
+                    <div className="flex flex-wrap gap-1.5">
+                      {(matchingCategory?.skills || []).slice(0, 6).map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-2.5 py-1 rounded-lg font-mono-tech text-[10.5px] font-semibold"
+                          style={{
+                            background: p.bg,
+                            border: `1px solid ${p.border}`,
+                            color: p.inkSecondary,
+                          }}
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      {matchingProjects.map((proj) => (
+                        <a
+                          key={proj.title}
+                          href={proj.demo || proj.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg"
+                          style={{
+                            background: `${s.color}18`,
+                            color: s.color,
+                            textDecoration: 'none',
+                          }}
+                        >
+                          <span>{proj.title}</span>
+                          <ArrowUpRight size={11} />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Bottom Service Title & Exact Project Count */}
+                <div className="flex items-end justify-between gap-2 pt-3" style={{ borderTop: `1px solid ${p.border}` }}>
+                  <div>
+                    <div className="text-xl font-extrabold tracking-tight" style={{ color: p.ink }}>
+                      {s.label}
+                    </div>
+                    <div className="font-mono-tech text-xs font-bold mt-0.5" style={{ color: s.color }}>
+                      {s.count} Projects
+                    </div>
+                  </div>
+
+                  {!isOpen && (
+                    <span className="font-mono-tech text-[10px] uppercase tracking-wider hidden lg:inline" style={{ color: p.inkMuted }}>
+                      Expand
+                    </span>
+                  )}
+                </div>
               </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
 
-        {/* Complete Technical Stack Matrix (from SKILL_CATEGORIES) */}
-        <div
-          className="rounded-3xl overflow-hidden"
+        {/* ── INTERACTIVE FILTERABLE SKILLS DECK (Exact SKILL_CATEGORIES) ── */}
+        <SpotlightCard
+          className="rounded-3xl p-6 sm:p-7 space-y-5"
           style={{
-            background: p.bg,
+            background: p.bgElevated,
             border: `1px solid ${p.border}`,
           }}
         >
-          <div
-            className="px-6 py-4 flex flex-wrap items-center justify-between gap-2"
-            style={{
-              borderBottom: `1px solid ${p.border}`,
-              background: p.bgSubtle,
-            }}
-          >
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] font-semibold" style={{ color: p.ink }}>
-              Technical Stack Matrix
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+            <span className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.18em]" style={{ color: p.ink }}>
+              Technical Skills &amp; Tools
             </span>
-            <span className="font-mono-tech text-[10px]" style={{ color: p.inkMuted }}>
-              {SKILL_CATEGORIES.length} Domains · Verified in Production
-            </span>
+
+            <div className="flex flex-wrap gap-1.5">
+              {['All', ...SKILL_CATEGORIES.map((c) => c.title)].map((cat) => {
+                const selected = activeSkillCat === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveSkillCat(cat)}
+                    className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
+                    style={{
+                      background: selected ? p.accent : p.bg,
+                      color: selected ? p.accentInk : p.inkSecondary,
+                      border: `1px solid ${selected ? p.accent : p.border}`,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="divide-y" style={{ borderColor: p.border }}>
-            {SKILL_CATEGORIES.map((cat, idx) => (
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+            {visibleSkillCats.map((cat) => (
               <div
                 key={cat.title}
-                className="px-6 py-4 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-3 md:gap-6 items-center"
-                style={{ borderColor: p.border }}
+                className="p-4 rounded-2xl space-y-3"
+                style={{
+                  background: p.bg,
+                  border: `1px solid ${p.border}`,
+                }}
               >
-                <div className="flex items-center gap-3">
-                  <span className="font-mono-tech text-[10px]" style={{ color: p.inkMuted }}>
-                    0{idx + 1}
-                  </span>
-                  <span
-                    className="w-2 h-2 rounded-full"
-                    style={{ background: cat.color }}
-                  />
-                  <span className="text-sm font-bold" style={{ color: p.ink }}>
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full" style={{ background: cat.color }} />
+                  <span className="text-xs font-extrabold uppercase tracking-wider" style={{ color: p.ink }}>
                     {cat.title}
                   </span>
                 </div>
-
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {cat.skills.map((skill) => (
                     <span
                       key={`${cat.title}-${skill}`}
-                      className="px-3 py-1 rounded-full text-xs font-medium transition-colors"
+                      className="px-2.5 py-1 rounded-lg text-[11.5px] font-medium"
                       style={{
                         background: p.bgElevated,
                         border: `1px solid ${p.border}`,
@@ -353,7 +283,7 @@ export const CraftSection = () => {
               </div>
             ))}
           </div>
-        </div>
+        </SpotlightCard>
       </div>
     </section>
   );

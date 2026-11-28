@@ -7,31 +7,20 @@ import {
   ArrowUpRight,
   Copy,
   Check,
-  Send,
-  FileText,
-  ArrowUp,
   Monitor,
   Film,
+  ArrowUp,
 } from 'lucide-react';
 import { CONTACT } from '../../data/portfolio';
 import { useTheme } from '../../context/ThemeContext';
 import { getPalette } from './themeTokens';
-
-const TOPICS = [
-  'Front-End / AI Role',
-  'Web / Product Build',
-  'UI/UX Design System',
-  'General Hello',
-];
+import { SpotlightCard } from './SpotlightCard';
 
 export const ContactSection = () => {
   const { isDark } = useTheme();
   const navigate = useNavigate();
   const p = getPalette(isDark);
 
-  const [topic, setTopic] = useState(TOPICS[0]);
-  const [senderName, setSenderName] = useState('');
-  const [message, setMessage] = useState('');
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -40,306 +29,185 @@ export const ContactSection = () => {
     setTimeout(() => setCopied(false), 2200);
   };
 
-  const handleDispatch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(
-      `[${topic}] Inquiry from ${senderName.trim() || 'Portfolio Visitor'}`
-    );
-    const body = encodeURIComponent(
-      `${message.trim() || `Hi Aaron, I'd love to discuss a ${topic.toLowerCase()} opportunity with you.`}\n\n— ${senderName.trim() || 'Sent via aarvieve portfolio'}`
-    );
-    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
-  };
-
   return (
     <>
       <section
         id="contact"
         className="relative py-20 lg:py-28"
         style={{
-          background: p.bgElevated,
+          background: p.bg,
           borderBottom: `1px solid ${p.border}`,
         }}
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Monumental Closing Column */}
-            <div className="lg:col-span-6 space-y-8">
-              <div>
-                <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] mb-3" style={{ color: p.accent }}>
-                  07 / Commission &amp; Contact
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+          {/* Giant Editorial Closing Poster */}
+          <SpotlightCard
+            className="rounded-3xl p-7 sm:p-10 lg:p-14"
+            style={{
+              background: isDark
+                ? 'radial-gradient(circle at 80% 20%, rgba(245,158,11,0.14) 0%, #101014 60%)'
+                : 'radial-gradient(circle at 80% 20%, rgba(217,119,6,0.12) 0%, #ffffff 62%)',
+              border: `1px solid ${p.borderStrong}`,
+            }}
+          >
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Monumental Headline + Exact Original Copy */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: p.accent }}>
+                  07 // Get In Touch
                 </div>
+
                 <h2
                   className="m-0 font-extrabold tracking-tight"
                   style={{
-                    fontSize: 'clamp(2.4rem, 4.5vw, 4.1rem)',
-                    lineHeight: 1.02,
+                    fontSize: 'clamp(2.4rem, 5vw, 4.4rem)',
+                    lineHeight: 1.0,
                     letterSpacing: '-0.045em',
                     color: p.ink,
                   }}
                 >
-                  Let&apos;s engineer something{' '}
+                  Let&apos;s make something{' '}
                   <span className="font-editorial italic font-normal" style={{ color: p.accent }}>
-                    unmistakable.
-                  </span>
+                    amazing
+                  </span>{' '}
+                  together<span style={{ color: p.accent }}>.</span>
                 </h2>
+
+                <p className="m-0 text-base leading-[1.75] max-w-xl" style={{ color: p.inkSecondary }}>
+                  I&apos;m always open to new projects, collaborations, or just a good conversation.
+                  Start by{' '}
+                  <a
+                    href={`mailto:${CONTACT.email}`}
+                    className="font-bold underline decoration-1 underline-offset-4"
+                    style={{ color: p.accent }}
+                  >
+                    saying hi
+                  </a>
+                  .
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href={`mailto:${CONTACT.email}`}
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-bold transition-transform hover:-translate-y-0.5"
+                    style={{
+                      background: p.accent,
+                      color: p.accentInk,
+                      textDecoration: 'none',
+                      boxShadow: '0 14px 30px -10px rgba(245,158,11,0.5)',
+                    }}
+                  >
+                    <Mail size={16} />
+                    <span>Send Message</span>
+                    <ArrowUpRight size={15} />
+                  </a>
+
+                  <button
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl text-xs font-mono-tech font-bold transition-all hover:-translate-y-0.5"
+                    style={{
+                      background: copied ? p.emeraldSoft : p.bg,
+                      border: `1px solid ${copied ? p.emerald : p.borderStrong}`,
+                      color: copied ? p.emerald : p.ink,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {copied ? <Check size={14} /> : <Copy size={14} style={{ color: p.accent }} />}
+                    <span>{copied ? 'Copied Email!' : CONTACT.email}</span>
+                  </button>
+                </div>
               </div>
 
-              <p className="m-0 text-base leading-[1.8] max-w-lg" style={{ color: p.inkSecondary }}>
-                Whether you&apos;re hiring a Front-End AI Engineer, launching an ambitious product,
-                or elevating a design system—I respond quickly and love thoughtful technical
-                conversations.
-              </p>
-
-              {/* Direct Channels Ledger */}
-              <div
-                className="rounded-2xl overflow-hidden"
-                style={{
-                  background: p.bg,
-                  border: `1px solid ${p.border}`,
-                }}
-              >
+              {/* Right Interactive Contact Tiles */}
+              <div className="lg:col-span-5 flex flex-col gap-3">
                 {[
                   {
-                    icon: <Mail size={15} />,
-                    label: 'Direct Email',
+                    icon: <Mail size={18} />,
+                    label: 'Email',
                     val: CONTACT.email,
                     href: `mailto:${CONTACT.email}`,
-                    extra: (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          handleCopyEmail();
-                        }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-mono-tech text-[10px] uppercase"
-                        style={{
-                          background: copied ? p.emeraldSoft : p.bgElevated,
-                          border: `1px solid ${copied ? p.emerald : p.border}`,
-                          color: copied ? p.emerald : p.inkSecondary,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        {copied ? <Check size={11} /> : <Copy size={11} />}
-                        <span>{copied ? 'Copied' : 'Copy'}</span>
-                      </button>
-                    ),
+                    color: '#f59e0b',
                   },
                   {
-                    icon: <Github size={15} />,
+                    icon: <Github size={18} />,
                     label: 'GitHub',
-                    val: `github.com/${CONTACT.github.handle.replace('@', '')}`,
+                    val: CONTACT.github.url.replace('https://', ''),
                     href: CONTACT.github.url,
+                    color: isDark ? '#ffffff' : '#111111',
                   },
                   {
-                    icon: <Linkedin size={15} />,
+                    icon: <Linkedin size={18} />,
                     label: 'LinkedIn',
                     val: CONTACT.linkedin.handle,
                     href: CONTACT.linkedin.url,
+                    color: '#0a66c2',
                   },
-                  {
-                    icon: <FileText size={15} />,
-                    label: 'Curriculum Vitae',
-                    val: 'Download Latest Resume (PDF)',
-                    href: CONTACT.cv,
-                  },
-                ].map((item, idx, arr) => (
+                ].map((l) => (
                   <a
-                    key={item.label}
-                    href={item.href}
-                    target={item.href.startsWith('mailto:') ? undefined : '_blank'}
-                    rel={item.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                    className="px-5 py-4 flex items-center gap-4 transition-colors"
+                    key={l.label}
+                    href={l.href}
+                    target={l.href.startsWith('mailto:') ? undefined : '_blank'}
+                    rel={l.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                    className="group flex items-center gap-4 p-4 rounded-2xl transition-all duration-200 hover:translate-x-1.5"
                     style={{
-                      borderBottom: idx < arr.length - 1 ? `1px solid ${p.border}` : 'none',
+                      background: p.bg,
+                      border: `1px solid ${p.border}`,
                       textDecoration: 'none',
                       color: p.ink,
                     }}
                   >
                     <span
-                      className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                      style={{
-                        background: p.accentSoft,
-                        color: p.accent,
-                        border: `1px solid ${p.accentBorder}`,
-                      }}
+                      className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                      style={{ background: `${l.color}1c`, color: l.color }}
                     >
-                      {item.icon}
+                      {l.icon}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em]" style={{ color: p.inkMuted }}>
-                        {item.label}
+                      <div className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: p.inkMuted }}>
+                        {l.label}
                       </div>
-                      <div className="text-sm font-semibold truncate" style={{ color: p.ink }}>
-                        {item.val}
+                      <div className="text-sm font-bold truncate" style={{ color: p.ink }}>
+                        {l.val}
                       </div>
                     </div>
-                    {item.extra || <ArrowUpRight size={15} style={{ color: p.inkMuted }} />}
+                    <ArrowUpRight
+                      size={15}
+                      className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      style={{ color: p.accent }}
+                    />
                   </a>
                 ))}
               </div>
             </div>
+          </SpotlightCard>
 
-            {/* Right Interactive Quick-Brief Composer */}
-            <form
-              onSubmit={handleDispatch}
-              className="lg:col-span-6 p-7 sm:p-9 rounded-3xl space-y-6"
-              style={{
-                background: p.bg,
-                border: `1px solid ${p.borderStrong}`,
-              }}
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em]" style={{ color: p.accent }}>
-                    Quick Brief Composer
-                  </div>
-                  <h3 className="m-0 text-xl font-extrabold tracking-tight mt-1" style={{ color: p.ink }}>
-                    Send a direct note
-                  </h3>
-                </div>
-                <span
-                  className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full"
-                  style={{
-                    background: p.emeraldSoft,
-                    color: p.emerald,
-                  }}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ background: p.emerald }} />
-                  Fast Reply
-                </span>
-              </div>
-
-              {/* Topic Selector */}
-              <div className="space-y-2.5">
-                <label className="block font-mono-tech text-[10px] uppercase tracking-[0.16em]" style={{ color: p.inkMuted }}>
-                  01 · Select Inquiry Type
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  {TOPICS.map((t) => {
-                    const selected = topic === t;
-                    return (
-                      <button
-                        type="button"
-                        key={t}
-                        onClick={() => setTopic(t)}
-                        className="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all"
-                        style={{
-                          background: selected ? p.accent : p.bgElevated,
-                          color: selected ? p.accentInk : p.inkSecondary,
-                          border: `1px solid ${selected ? p.accent : p.border}`,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        {t}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Name */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="brief-name"
-                  className="block font-mono-tech text-[10px] uppercase tracking-[0.16em]"
-                  style={{ color: p.inkMuted }}
-                >
-                  02 · Your Name / Organization
-                </label>
-                <input
-                  id="brief-name"
-                  type="text"
-                  value={senderName}
-                  onChange={(e) => setSenderName(e.target.value)}
-                  placeholder="e.g. Alex Rivera · Acme Labs"
-                  className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-colors"
-                  style={{
-                    background: p.bgElevated,
-                    border: `1px solid ${p.border}`,
-                    color: p.ink,
-                  }}
-                />
-              </div>
-
-              {/* Message */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="brief-message"
-                  className="block font-mono-tech text-[10px] uppercase tracking-[0.16em]"
-                  style={{ color: p.inkMuted }}
-                >
-                  03 · Project or Role Context
-                </label>
-                <textarea
-                  id="brief-message"
-                  rows={4}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share what you're building, timeline, or how I can contribute..."
-                  className="w-full px-4 py-3 rounded-xl text-sm outline-none resize-none transition-colors"
-                  style={{
-                    background: p.bgElevated,
-                    border: `1px solid ${p.border}`,
-                    color: p.ink,
-                  }}
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <span className="font-mono-tech text-[11px]" style={{ color: p.inkMuted }}>
-                  Opens pre-filled email to {CONTACT.email}
-                </span>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold transition-transform duration-200 hover:-translate-y-0.5"
-                  style={{
-                    background: p.ink,
-                    color: p.bg,
-                    border: 'none',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <Send size={14} />
-                  <span>Compose &amp; Send</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Editorial Colophon & Multi-OS Mode Portal Footer ────────────────── */}
-      <footer style={{ background: p.bg }}>
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 space-y-8">
-          {/* Interactive OS Mode Portal */}
+          {/* Alternate OS Mode Switch Strip */}
           <div
-            className="p-6 rounded-2xl flex flex-wrap items-center justify-between gap-6"
+            className="rounded-2xl px-6 py-4 flex flex-wrap items-center justify-between gap-4"
             style={{
               background: p.bgElevated,
               border: `1px solid ${p.border}`,
             }}
           >
-            <div>
-              <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] mb-1" style={{ color: p.accent }}>
-                Interactive Alternate Universes
-              </div>
-              <div className="text-sm font-bold" style={{ color: p.ink }}>
-                Experience this portfolio as a live desktop OS or cinematic showcase
-              </div>
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.16em]" style={{ color: p.accent }}>
+                UI Mode
+              </span>
+              <span className="text-xs font-medium" style={{ color: p.inkSecondary }}>
+                Switch between interactive portfolio environments
+              </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               {[
-                { label: 'macOS Mode', path: '/macos', icon: <Monitor size={13} /> },
-                { label: 'Windows 11 Mode', path: '/windows', icon: <Monitor size={13} /> },
-                { label: 'Cinematic Mode', path: '/cinematic', icon: <Film size={13} /> },
-              ].map((mode) => (
+                { label: 'macOS Mode', path: '/macos', icon: <Monitor size={12} /> },
+                { label: 'Windows Mode', path: '/windows', icon: <Monitor size={12} /> },
+                { label: 'Cinematic Mode', path: '/cinematic', icon: <Film size={12} /> },
+              ].map((m) => (
                 <button
-                  key={mode.path}
-                  onClick={() => navigate(mode.path)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5"
+                  key={m.path}
+                  onClick={() => navigate(m.path)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-transform hover:-translate-y-0.5"
                   style={{
                     background: p.bg,
                     border: `1px solid ${p.borderStrong}`,
@@ -347,46 +215,46 @@ export const ContactSection = () => {
                     cursor: 'pointer',
                   }}
                 >
-                  <span style={{ color: p.accent }}>{mode.icon}</span>
-                  <span>{mode.label}</span>
-                  <ArrowUpRight size={12} style={{ color: p.inkMuted }} />
+                  <span style={{ color: p.accent }}>{m.icon}</span>
+                  <span>{m.label}</span>
+                  <ArrowUpRight size={11} style={{ color: p.inkMuted }} />
                 </button>
               ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Bottom Colophon Row */}
-          <div
-            className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs"
-            style={{ borderTop: `1px solid ${p.border}` }}
-          >
-            <div className="flex items-center gap-3">
-              <span className="font-bold text-base tracking-tight" style={{ color: p.ink }}>
-                Aarvieve<span style={{ color: p.accent }}>.</span>
-              </span>
-              <span className="font-mono-tech text-[11px]" style={{ color: p.inkMuted }}>
-                © 2026 Aaron M. Cañada · Quezon City, PH
-              </span>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <span className="font-mono-tech text-[11px] hidden sm:inline" style={{ color: p.inkMuted }}>
-                Press <kbd className="px-1.5 py-0.5 rounded border" style={{ borderColor: p.border }}>⌘K</kbd> anytime
-              </span>
-              <button
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono-tech text-[11px] font-semibold transition-colors"
-                style={{
-                  background: p.bgElevated,
-                  border: `1px solid ${p.border}`,
-                  color: p.inkSecondary,
-                  cursor: 'pointer',
-                }}
-              >
-                <ArrowUp size={12} style={{ color: p.accent }} />
-                <span>Top</span>
-              </button>
-            </div>
+      {/* Footer with comfortable clearance above Floating Bottom Dock */}
+      <footer
+        className="pt-8 pb-24 md:pb-28"
+        style={{ background: p.bg }}
+      >
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-wrap items-center justify-between gap-4">
+          <span className="font-black text-lg tracking-tight" style={{ color: p.ink }}>
+            Aarvieve<span style={{ color: p.accent }}>.</span>
+          </span>
+          <span className="font-mono-tech text-xs" style={{ color: p.inkMuted }}>
+            © 2025 Aaron M. Cañada · All Rights Reserved
+          </span>
+          <div className="flex items-center gap-3">
+            <span className="font-mono-tech text-xs" style={{ color: p.inkMuted }}>
+              Design by Aarvieve
+            </span>
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="w-8 h-8 rounded-lg flex items-center justify-center"
+              style={{
+                background: p.bgElevated,
+                border: `1px solid ${p.border}`,
+                color: p.accent,
+                cursor: 'pointer',
+              }}
+              aria-label="Scroll to top"
+              title="Back to top"
+            >
+              <ArrowUp size={13} />
+            </button>
           </div>
         </div>
       </footer>

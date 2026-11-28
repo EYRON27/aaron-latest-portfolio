@@ -1,4 +1,5 @@
 export * from './themeTokens';
+export * from './SpotlightCard';
 export * from './TopNav';
 export * from './CommandPalette';
 export * from './HeroSection';

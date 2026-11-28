@@ -61,15 +61,12 @@ export default function App() {
           }
         });
       },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+      { rootMargin: '-32% 0px -52% 0px', threshold: 0 }
     );
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
   }, []);
-
-  const activeIndexNum =
-    NAV_SECTIONS.find((s) => s.id === activeSection)?.num || '01';
 
   return (
     <div
@@ -80,52 +77,21 @@ export default function App() {
         transition: 'background 0.3s ease, color 0.3s ease',
       }}
     >
-      {/* Subtle Museum Film Grain Texture */}
+      {/* Subtle Film Grain Texture */}
       <div
         className="fixed inset-0 pointer-events-none z-[1] editorial-grain"
-        style={{ opacity: isDark ? 0.65 : 0.45 }}
+        style={{ opacity: isDark ? 0.65 : 0.4 }}
       />
 
-      {/* Top Architectural Navigation */}
+      {/* Left Architectural Spine + Floating Top Telemetry Capsule + Floating Bottom Dock */}
       <TopNav
         activeSection={activeSection}
         scrollProgress={scrollProgress}
         onOpenCommand={() => setCommandOpen(true)}
       />
 
-      {/* Minimal Floating Editorial Chapter Spine (Desktop 2XL) */}
-      <aside
-        aria-label="Chapter progress"
-        className="hidden 2xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5"
-      >
-        <span
-          className="font-mono-tech text-[10px] font-semibold"
-          style={{ color: p.accent }}
-        >
-          {activeIndexNum}
-        </span>
-        <div
-          className="w-[2px] h-28 rounded-full overflow-hidden"
-          style={{ background: p.border }}
-        >
-          <div
-            className="w-full rounded-full transition-all duration-150"
-            style={{
-              height: `${Math.max(12, scrollProgress)}%`,
-              background: p.accent,
-            }}
-          />
-        </div>
-        <span
-          className="font-mono-tech text-[10px]"
-          style={{ color: p.inkMuted }}
-        >
-          07
-        </span>
-      </aside>
-
-      {/* Main Content Flow */}
-      <main className="relative z-[2]">
+      {/* Main Content Canvas (offset cleanly for Left Architectural Spine on lg+) */}
+      <main className="relative z-[2] lg:pl-[68px]">
         <HeroSection />
         <AboutSection />
         <CraftSection />
