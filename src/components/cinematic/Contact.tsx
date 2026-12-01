@@ -1,239 +1,220 @@
-import { useState, useEffect } from 'react';
-import { Mail, Github, Linkedin, MapPin, ArrowUpRight, Send } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, Github, Linkedin, MapPin, ArrowUpRight, Send, Copy, Check, ArrowUp } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { CONTACT, PERSONAL } from '../../data/portfolio';
 
-// ─── Magnetic link card ───────────────────────────────────────────────────────
-const SocialCard = ({ icon: Icon, label, value, href, color }: { icon: any; label: string; value: string; href: string; color: string }) => {
-  const [hovered, setHovered] = useState(false);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [shine, setShine] = useState({ x: 50, y: 50 });
+const Contact = () => {
+  const { ref: headRef, visible: headVisible } = useScrollReveal(0.1);
+  const [copied, setCopied] = useState(false);
 
-  const onMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    setShine({ x: x * 100, y: y * 100 });
-    setOffset({ x: (x - 0.5) * 6, y: (y - 0.5) * 6 });
+  const handleCopy = () => {
+    navigator.clipboard.writeText(CONTACT.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
   };
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group relative flex items-center gap-4 p-4 rounded-2xl overflow-hidden transition-all duration-300"
-      style={{
-        border: `1px solid ${hovered ? color + '40' : 'rgba(128,128,128,0.13)'}`,
-        background: hovered ? color + '06' : 'transparent',
-        transform: `translate(${offset.x}px, ${offset.y}px) ${hovered ? 'scale(1.02)' : 'scale(1)'}`,
-        transition: hovered ? 'transform 0.1s, border-color 0.3s, background 0.3s, box-shadow 0.3s' : 'all 0.4s cubic-bezier(0.34,1.56,0.64,1)',
-        boxShadow: hovered ? `0 12px 32px ${color}15` : 'none',
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => { setHovered(false); setOffset({ x: 0, y: 0 }); }}
-      onMouseMove={onMove}
+    <section
+      id="contact"
+      className="pt-28 pb-20 border-t border-neutral-200/80 dark:border-white/10 relative z-10 overflow-hidden"
     >
-      {/* Shine */}
+      {/* Finale Golden Horizon Glow */}
       <div
-        className="absolute inset-0 rounded-2xl pointer-events-none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px]"
         style={{
-          background: `radial-gradient(circle at ${shine.x}% ${shine.y}%, rgba(255,255,255,0.05), transparent 60%)`,
-          opacity: hovered ? 1 : 0,
-          transition: 'opacity 0.3s',
+          background:
+            'radial-gradient(ellipse 65% 75% at 50% 100%, rgba(245,158,11,0.12), transparent 72%)',
         }}
       />
 
-      {/* Icon circle */}
-      <div
-        className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300"
-        style={{
-          background: hovered ? color + '18' : 'rgba(128,128,128,0.08)',
-          border: `1px solid ${hovered ? color + '40' : 'transparent'}`,
-          boxShadow: hovered ? `0 0 16px ${color}30` : 'none',
-        }}
-      >
-        <Icon className="w-4 h-4 transition-all duration-300" style={{ color: hovered ? color : undefined, transform: hovered ? 'scale(1.15)' : 'none' }} />
-      </div>
-
-      <div className="flex-1 min-w-0 relative z-10">
-        <div className="text-[10px] font-semibold tracking-widest uppercase text-neutral-400 mb-0.5">{label}</div>
-        <div className="text-sm font-medium truncate" style={{ color: hovered ? color : undefined, transition: 'color 0.3s' }}>{value}</div>
-      </div>
-
-      <ArrowUpRight
-        className="w-4 h-4 flex-shrink-0 text-neutral-400 transition-all duration-300"
-        style={{
-          color: hovered ? color : undefined,
-          transform: hovered ? 'translate(2px,-2px) scale(1.1)' : 'none',
-        }}
-      />
-    </a>
-  );
-};
-
-// ─── Contact ──────────────────────────────────────────────────────────────────
-const Contact = () => {
-  const { ref: headRef, visible: headVisible } = useScrollReveal(0.1);
-  const { ref: contentRef, visible: contentVisible } = useScrollReveal(0.1);
-  const [emailHovered, setEmailHovered] = useState(false);
-  const [hueShift, setHueShift] = useState(0);
-
-  // Slowly morphing gradient hue on email button
-  useEffect(() => {
-    const t = setInterval(() => setHueShift(h => (h + 0.5) % 30), 50);
-    return () => clearInterval(t);
-  }, []);
-
-  return (
-    <section id="contact" className="py-24 border-t border-neutral-200 dark:border-neutral-800 relative overflow-hidden">
-      {/* Animated background */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 60% 70% at 50% 110%, rgba(245,158,11,0.07), transparent)' }}
-      />
-      {/* Morphing orb */}
-      <div
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 65%)',
-          transform: 'translate(30%, 30%)',
-          animation: 'orb-drift 12s ease-in-out infinite',
-        }}
-      />
-      {/* Top shimmer line */}
-      <div className="absolute top-0 left-0 right-0 h-px"
-        style={{ background: 'linear-gradient(90deg, transparent, rgba(245,158,11,0.5) 50%, transparent)' }} />
-
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Label */}
+      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        {/* Scene Slate Header */}
         <div
           ref={headRef as React.RefObject<HTMLDivElement>}
-          className={`flex items-center gap-3 mb-12 transition-all duration-700 ${headVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}
+          className={`flex flex-wrap items-center justify-between gap-3 pb-8 mb-14 border-b border-neutral-200/80 dark:border-white/10 transition-all duration-700 ${
+            headVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+          }`}
         >
-          <div className="h-px w-12 bg-amber-500" />
-          <span className="text-amber-500 text-sm font-medium tracking-widest uppercase">Contact</span>
+          <div className="flex items-center gap-3">
+            <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.24em] px-2.5 py-1 rounded border border-amber-500/40 bg-amber-500/10 text-amber-500">
+              ACT VII // CONTACT
+            </span>
+            <span className="h-px w-10 bg-amber-500/40" />
+          </div>
+          <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.22em] text-neutral-500">
+            FINAL ACT // CREDITS
+          </span>
         </div>
 
-        <div ref={contentRef as React.RefObject<HTMLDivElement>} className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left */}
-          <div>
-            <h2
-              className={`text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-6 transition-all duration-700 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-              style={{ transitionDelay: '100ms' }}
-            >
-              Let's work<br />together<span className="text-amber-500">.</span>
-            </h2>
+        {/* Main Closing Poster Frame */}
+        <div className="rounded-3xl border border-neutral-200 dark:border-white/15 bg-white/75 dark:bg-[#0a0a0f]/88 backdrop-blur-xl p-8 sm:p-12 lg:p-16 shadow-[0_32px_90px_-24px_rgba(0,0,0,0.75)] relative overflow-hidden">
+          <div
+            className="absolute top-0 inset-x-0 h-[2px]"
+            style={{
+              background:
+                'linear-gradient(90deg, transparent, rgba(245,158,11,0.85), transparent)',
+            }}
+          />
 
-            <p
-              className={`text-neutral-500 dark:text-neutral-400 text-lg leading-relaxed mb-10 transition-all duration-700 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-              style={{ transitionDelay: '200ms' }}
-            >
-              I'm currently looking for new opportunities. Whether you have a project, an internship, or just want to connect — my inbox is open.
-            </p>
-
-            {/* Email CTA */}
-            <div
-              className={`mb-8 transition-all duration-700 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-              style={{ transitionDelay: '300ms' }}
-            >
-              <a
-                href={`mailto:${CONTACT.email}`}
-                className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold overflow-hidden"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Left Monumental Closing Headline & Direct CTA */}
+            <div className="lg:col-span-7 space-y-7">
+              <h2
+                className="m-0 font-extrabold tracking-tight text-neutral-900 dark:text-[#f5f2eb]"
                 style={{
-                  background: `linear-gradient(${135 + hueShift}deg, hsl(${38 + hueShift}, 90%, 50%), hsl(${28 + hueShift}, 85%, 42%))`,
-                  color: 'white',
-                  boxShadow: emailHovered
-                    ? '0 20px 60px rgba(245,158,11,0.45), 0 0 0 1px rgba(245,158,11,0.3)'
-                    : '0 8px 30px rgba(245,158,11,0.25)',
-                  transform: emailHovered ? 'translateY(-3px) scale(1.02)' : 'none',
-                  transition: 'transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s',
+                  fontSize: 'clamp(2.6rem, 5.5vw, 4.8rem)',
+                  lineHeight: 0.96,
+                  letterSpacing: '-0.045em',
                 }}
-                onMouseEnter={() => setEmailHovered(true)}
-                onMouseLeave={() => setEmailHovered(false)}
               >
-                {/* Shine sweep */}
-                <div
-                  className="absolute inset-0 rounded-2xl"
+                Let&apos;s work
+                <br />
+                <span className="font-editorial italic font-normal text-amber-500">
+                  together.
+                </span>
+              </h2>
+
+              <p className="text-neutral-600 dark:text-neutral-300 text-base sm:text-lg leading-[1.8] max-w-xl m-0">
+                I&apos;m currently looking for new opportunities. Whether you have a project, an
+                internship, or just want to connect — my inbox is open.
+              </p>
+
+              {/* Email CTA + One-click Copy */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="group inline-flex items-center gap-3 px-7 py-4 rounded-full font-bold text-sm sm:text-base text-neutral-950 transition-all duration-300 hover:-translate-y-0.5"
                   style={{
-                    background: 'linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%)',
-                    transform: emailHovered ? 'translateX(200%)' : 'translateX(-200%)',
-                    transition: 'transform 0.6s ease',
+                    background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%)',
+                    boxShadow: '0 14px 36px -8px rgba(245,158,11,0.55)',
+                  }}
+                >
+                  <Mail className="w-4 h-4 transition-transform group-hover:rotate-12" />
+                  <span>{CONTACT.email}</span>
+                  <Send className="w-4 h-4 opacity-70 group-hover:translate-x-1 transition-transform" />
+                </a>
+
+                <button
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-2 px-5 py-4 rounded-full font-mono-tech text-xs font-bold uppercase tracking-wider border border-neutral-300 dark:border-white/15 bg-neutral-100/80 dark:bg-white/[0.04] text-neutral-800 dark:text-neutral-200 hover:border-amber-500/60 hover:text-amber-500 transition-all"
+                  style={{ cursor: 'pointer' }}
+                >
+                  {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+
+              {/* Exact Availability Status */}
+              <div className="flex items-center gap-3 pt-1">
+                <span className="relative flex w-2.5 h-2.5">
+                  <span className="absolute inset-0 bg-emerald-500 rounded-full animate-beacon" />
+                  <span className="relative w-2.5 h-2.5 bg-emerald-500 rounded-full" />
+                </span>
+                <span className="text-neutral-500 dark:text-neutral-400 text-sm font-medium">
+                  Currently available for opportunities
+                </span>
+              </div>
+            </div>
+
+            {/* Right Cinema Channel Cards + Director Quote */}
+            <div className="lg:col-span-5 space-y-3.5">
+              {[
+                {
+                  Icon: Github,
+                  label: CONTACT.github.label,
+                  value: CONTACT.github.handle,
+                  href: CONTACT.github.url,
+                  color: '#f59e0b',
+                },
+                {
+                  Icon: Linkedin,
+                  label: CONTACT.linkedin.label,
+                  value: CONTACT.linkedin.handle,
+                  href: CONTACT.linkedin.url,
+                  color: '#0ea5e9',
+                },
+                {
+                  Icon: MapPin,
+                  label: 'Location',
+                  value: PERSONAL.location,
+                  href: '#home',
+                  color: '#10b981',
+                },
+              ].map(({ Icon, label, value, href, color }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className="group flex items-center gap-4 p-4 rounded-2xl border border-neutral-200 dark:border-white/12 bg-neutral-50/80 dark:bg-white/[0.03] hover:border-amber-500/55 hover:translate-x-1 transition-all duration-300"
+                >
+                  <div
+                    className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                    style={{
+                      background: `${color}18`,
+                      border: `1px solid ${color}38`,
+                      color,
+                    }}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-mono-tech text-[10px] font-bold tracking-[0.16em] uppercase text-neutral-400">
+                      {label}
+                    </div>
+                    <div className="text-sm font-bold text-neutral-900 dark:text-white truncate">
+                      {value}
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-amber-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                </a>
+              ))}
+
+              {/* Exact Director's Closing Quote */}
+              <div className="relative p-6 rounded-2xl border border-amber-500/25 bg-amber-500/[0.04] overflow-hidden mt-4">
+                <div
+                  className="absolute top-0 inset-x-0 h-px"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, transparent, rgba(245,158,11,0.6), transparent)',
                   }}
                 />
-                <Mail className="w-5 h-5 relative z-10 group-hover:rotate-12 transition-transform duration-300" />
-                <span className="relative z-10 text-sm sm:text-base">{CONTACT.email}</span>
-                <Send className="w-4 h-4 relative z-10 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-              </a>
-            </div>
-
-            {/* Status */}
-            <div
-              className={`flex items-center gap-3 transition-all duration-700 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-              style={{ transitionDelay: '450ms' }}
-            >
-              <div className="relative w-2.5 h-2.5">
-                <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-60" />
-                <div className="w-2.5 h-2.5 bg-green-500 rounded-full" />
+                <div className="font-editorial text-4xl text-amber-500/40 leading-none mb-1">
+                  &ldquo;
+                </div>
+                <p className="font-editorial italic text-xl text-neutral-700 dark:text-neutral-200 leading-snug m-0">
+                  Every great product starts with a conversation. Let&apos;s start ours.
+                </p>
               </div>
-              <span className="text-neutral-500 text-sm">Currently available for opportunities</span>
-            </div>
-          </div>
-
-          {/* Right: social cards */}
-          <div
-            className={`space-y-3 transition-all duration-700 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-            style={{ transitionDelay: '200ms' }}
-          >
-            {[
-              { icon: Github,  label: CONTACT.github.label,   value: CONTACT.github.handle,   href: CONTACT.github.url,   color: '#f59e0b', delay: 250 },
-              { icon: Linkedin, label: CONTACT.linkedin.label, value: CONTACT.linkedin.handle, href: CONTACT.linkedin.url, color: '#0ea5e9', delay: 350 },
-              { icon: MapPin,  label: 'Location',              value: PERSONAL.location,        href: '#',                  color: '#10b981', delay: 450 },
-            ].map((link) => (
-              <div
-                key={link.label}
-                className={`transition-all duration-700 ${contentVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}
-                style={{ transitionDelay: `${link.delay}ms` }}
-              >
-                <SocialCard {...link} />
-              </div>
-            ))}
-
-            {/* Quote card */}
-            <div
-              className={`relative p-5 rounded-2xl overflow-hidden transition-all duration-700 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-              style={{
-                transitionDelay: '550ms',
-                border: '1px solid rgba(245,158,11,0.2)',
-                background: 'rgba(245,158,11,0.03)',
-              }}
-            >
-              <div className="absolute top-0 left-0 right-0 h-px"
-                style={{ background: 'linear-gradient(90deg, transparent, rgba(245,158,11,0.5), transparent)' }} />
-              <div className="text-3xl text-amber-500/30 font-serif leading-none mb-2">"</div>
-              <p className="text-neutral-500 dark:text-neutral-400 text-sm leading-relaxed italic">
-                Every great product starts with a conversation. Let's start ours.
-              </p>
             </div>
           </div>
         </div>
 
-        {/* Footer */}
-        <div
-          className={`mt-20 pt-8 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-4 transition-all duration-700 ${contentVisible ? 'opacity-100' : 'opacity-0'}`}
-          style={{ transitionDelay: '700ms' }}
-        >
-          <p className="text-neutral-400 text-sm">© 2025 Aaron M. Cañada</p>
-          <img src="/aarvievewatermark.png" alt="Aarvieve" className="w-12 opacity-20 hover:opacity-50 transition-opacity duration-500 hover:scale-110 transition-transform" />
+        {/* Classic Film End-Credit Colophon */}
+        <div className="mt-16 pt-8 pb-6 border-t border-neutral-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <p className="font-mono-tech text-xs text-neutral-500 m-0">
+            © 2025 Aaron M. Cañada
+          </p>
+
+          <div className="flex items-center gap-4">
+            <span className="font-editorial italic text-lg text-amber-500/80">Fin.</span>
+            <img
+              src="/aarvievewatermark.png"
+              alt="Aarvieve"
+              className="w-11 opacity-30 hover:opacity-75 transition-opacity duration-500"
+            />
+          </div>
+
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono-tech text-[10.5px] font-bold uppercase tracking-wider border border-neutral-300 dark:border-white/15 text-neutral-600 dark:text-neutral-300 hover:border-amber-500/60 hover:text-amber-500 transition-colors"
+            style={{ background: 'transparent', cursor: 'pointer' }}
+          >
+            <ArrowUp size={12} />
+            <span>Replay Act I</span>
+          </button>
         </div>
       </div>
-
-      <style>{`
-        @keyframes orb-drift {
-          0%, 100% { transform: translate(30%, 30%) scale(1); }
-          50% { transform: translate(20%, 20%) scale(1.2); }
-        }
-      `}</style>
     </section>
   );
 };

@@ -3,155 +3,170 @@ import { Code2, Server, Database, Wrench, Users } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { SKILL_CATEGORIES } from '../../data/portfolio';
 
-// ← Edit skills in src/data/portfolio.ts → SKILL_CATEGORIES
 const skillCategories = SKILL_CATEGORIES.map((cat, i) => ({
   ...cat,
   icon: [Code2, Server, Database, Wrench, Users][i] ?? Code2,
 }));
 
-const SkillPill = ({ skill, color, delay, parentVisible }: { skill: string; color: string; delay: number; parentVisible: boolean }) => {
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <span
-      className={`relative inline-flex items-center px-4 py-2 text-sm font-medium rounded-full cursor-default select-none transition-all duration-700 ${parentVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-4 scale-95'}`}
-      style={{
-        transitionDelay: `${delay}ms`,
-        border: `1px solid ${hovered ? color + '60' : 'rgba(128,128,128,0.2)'}`,
-        color: hovered ? color : undefined,
-        background: hovered ? color + '10' : 'transparent',
-        transform: `${hovered ? 'translateY(-2px) scale(1.05)' : ''} ${parentVisible ? '' : 'translateY(16px) scale(0.95)'}`,
-        boxShadow: hovered ? `0 8px 24px ${color}25` : 'none',
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {skill}
-    </span>
-  );
-};
-
-const CategoryRow = ({ category, index }: { category: typeof skillCategories[0]; index: number }) => {
-  const { ref, visible } = useScrollReveal(0.15);
-  const [rowHovered, setRowHovered] = useState(false);
-  const Icon = category.icon;
-
-  return (
-    <div
-      ref={ref as React.RefObject<HTMLDivElement>}
-      className={`relative flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8 pb-10 transition-all duration-700 ${visible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}
-      style={{ transitionDelay: `${index * 80}ms` }}
-      onMouseEnter={() => setRowHovered(true)}
-      onMouseLeave={() => setRowHovered(false)}
-    >
-      {/* Divider line with animated fill */}
-      <div className="absolute bottom-0 left-0 right-0 h-px overflow-hidden">
-        <div
-          className="h-full transition-all duration-700"
-          style={{
-            background: `linear-gradient(90deg, ${category.color}60, transparent)`,
-            width: visible ? '100%' : '0%',
-            transitionDelay: `${index * 80 + 200}ms`,
-          }}
-        />
-        <div className="absolute inset-0 bg-neutral-200 dark:bg-neutral-800" style={{ zIndex: -1 }} />
-      </div>
-
-      {/* Category label */}
-      <div
-        className="flex items-center gap-3 sm:w-40 flex-shrink-0 pt-1 transition-all duration-300"
-        style={{ transform: rowHovered ? 'translateX(4px)' : 'none' }}
-      >
-        <div
-          className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 flex-shrink-0"
-          style={{
-            background: rowHovered ? category.color + '20' : 'rgba(128,128,128,0.08)',
-            border: `1px solid ${rowHovered ? category.color + '50' : 'transparent'}`,
-            boxShadow: rowHovered ? `0 0 16px ${category.color}30` : 'none',
-          }}
-        >
-          <Icon className="w-4 h-4 transition-colors duration-300" style={{ color: rowHovered ? category.color : undefined }} />
-        </div>
-        <span
-          className="text-sm font-semibold tracking-wide uppercase transition-colors duration-300"
-          style={{ color: rowHovered ? category.color : undefined }}
-        >
-          {category.title}
-        </span>
-      </div>
-
-      {/* Skill pills */}
-      <div className="flex flex-wrap gap-2">
-        {category.skills.map((skill, i) => (
-          <SkillPill
-            key={skill}
-            skill={skill}
-            color={category.color}
-            delay={index * 80 + i * 60 + 150}
-            parentVisible={visible}
-          />
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const SkillsFooter = () => {
-  const { ref, visible } = useScrollReveal(0.2);
-  return (
-    <div
-      ref={ref as React.RefObject<HTMLDivElement>}
-      className={`mt-16 p-6 rounded-2xl relative overflow-hidden transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-      style={{ border: '1px solid rgba(245,158,11,0.15)', background: 'rgba(245,158,11,0.03)' }}
-    >
-      <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(245,158,11,0.5), transparent)' }} />
-      <p className="text-neutral-500 dark:text-neutral-400 text-sm leading-relaxed text-center max-w-2xl mx-auto">
-        Currently deepening my expertise in <span className="text-amber-500 font-medium">React</span>, <span className="text-amber-500 font-medium">TypeScript</span>, and modern web development practices. Always eager to learn new tools and frameworks.
-      </p>
-    </div>
-  );
-};
-
-
 const Skills = () => {
   const { ref: headRef, visible: headVisible } = useScrollReveal(0.1);
+  const [focusedCat, setFocusedCat] = useState<string>('All');
+
+  const visibleCats =
+    focusedCat === 'All'
+      ? skillCategories
+      : skillCategories.filter((c) => c.title === focusedCat);
 
   return (
-    <section id="skills" className="py-24 border-t border-neutral-200 dark:border-neutral-800 relative overflow-hidden">
-      {/* Background orb */}
-      <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse, rgba(139,92,246,0.04) 0%, transparent 70%)' }}
-      />
-
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
+    <section
+      id="skills"
+      className="py-28 border-t border-neutral-200/80 dark:border-white/10 relative z-10 overflow-hidden"
+    >
+      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
+        {/* Scene Slate Header */}
         <div
           ref={headRef as React.RefObject<HTMLDivElement>}
-          className={`transition-all duration-700 ${headVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+          className={`flex flex-wrap items-end justify-between gap-6 pb-8 mb-14 border-b border-neutral-200/80 dark:border-white/10 transition-all duration-700 ${
+            headVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+          }`}
         >
-          <div className="flex items-center gap-3 mb-12">
-            <div className="h-px w-12 bg-amber-500" />
-            <span className="text-amber-500 text-sm font-medium tracking-wider uppercase">Skills</span>
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.24em] px-2.5 py-1 rounded border border-amber-500/40 bg-amber-500/10 text-amber-500">
+                ACT V // SKILLS
+              </span>
+              <span className="h-px w-10 bg-amber-500/40" />
+            </div>
+            <h2
+              className="m-0 font-extrabold tracking-tight text-neutral-900 dark:text-[#f5f2eb]"
+              style={{ fontSize: 'clamp(2.2rem, 4.2vw, 3.8rem)', lineHeight: 1.0, letterSpacing: '-0.04em' }}
+            >
+              Tools &amp;{' '}
+              <span className="font-editorial italic font-normal text-amber-500">
+                technologies.
+              </span>
+            </h2>
           </div>
 
-          <h2
-            className={`text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-16 transition-all duration-700 ${headVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-            style={{ transitionDelay: '100ms' }}
-          >
-            Tools &amp; technologies<span className="text-amber-500">.</span>
-          </h2>
+          {/* Interactive Rig Filter Switcher */}
+          <div className="flex flex-wrap gap-2">
+            {['All', ...skillCategories.map((c) => c.title)].map((tab) => {
+              const active = focusedCat === tab;
+              return (
+                <button
+                  key={tab}
+                  onClick={() => setFocusedCat(tab)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide border transition-all duration-200 ${
+                    active
+                      ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.35)]'
+                      : 'border-neutral-300 dark:border-white/15 text-neutral-600 dark:text-neutral-400 hover:border-amber-500/50'
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Categories */}
-        <div className="space-y-0">
-          {skillCategories.map((cat, i) => (
-            <CategoryRow key={cat.title} category={cat} index={i} />
-          ))}
+        {/* ── CINEMA PRODUCTION RIG BAY GRID ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {visibleCats.map((cat, idx) => {
+            const Icon = cat.icon;
+            return (
+              <div
+                key={cat.title}
+                className={`group relative rounded-3xl p-6 sm:p-7 border border-neutral-200 dark:border-white/12 bg-white/70 dark:bg-[#0b0b10]/85 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
+                  visibleCats.length === 5 && idx === 0 ? 'lg:col-span-2' : ''
+                }`}
+              >
+                {/* Luminous Accent Top Bar */}
+                <div
+                  className="absolute top-0 inset-x-0 h-[2px] opacity-55 group-hover:opacity-100 transition-opacity"
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${cat.color}, transparent)`,
+                  }}
+                />
+
+                {/* Rig Header */}
+                <div className="flex items-center justify-between gap-3 mb-6">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+                      style={{
+                        background: `${cat.color}1c`,
+                        border: `1px solid ${cat.color}40`,
+                        color: cat.color,
+                        boxShadow: `0 0 24px ${cat.color}18`,
+                      }}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="font-mono-tech text-[9.5px] uppercase tracking-[0.2em] text-neutral-500">
+                        RIG // 0{idx + 1}
+                      </div>
+                      <h3 className="text-lg font-extrabold tracking-tight text-neutral-900 dark:text-white m-0">
+                        {cat.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <span
+                    className="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full"
+                    style={{
+                      background: `${cat.color}16`,
+                      color: cat.color,
+                    }}
+                  >
+                    {cat.skills.length} tools
+                  </span>
+                </div>
+
+                {/* Luminous Hardware Chips */}
+                <div className="flex flex-wrap gap-2">
+                  {cat.skills.map((skill) => (
+                    <span
+                      key={`${cat.title}-${skill}`}
+                      className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-neutral-200 dark:border-white/10 bg-neutral-100/80 dark:bg-white/[0.03] text-neutral-800 dark:text-neutral-200 transition-all duration-200 hover:-translate-y-0.5 cursor-default"
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.borderColor = `${cat.color}80`;
+                        e.currentTarget.style.color = cat.color;
+                        e.currentTarget.style.boxShadow = `0 10px 26px -10px ${cat.color}65`;
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.borderColor = '';
+                        e.currentTarget.style.color = '';
+                        e.currentTarget.style.boxShadow = '';
+                      }}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        <SkillsFooter />
-
+        {/* ── DIRECTOR'S NOTE SLATE (Exact Original Footer Copy) ── */}
+        <div className="mt-10 relative rounded-3xl p-7 sm:p-8 border border-amber-500/25 bg-amber-500/[0.04] backdrop-blur-xl overflow-hidden text-center">
+          <div
+            className="absolute top-0 inset-x-0 h-px"
+            style={{
+              background: 'linear-gradient(90deg, transparent, rgba(245,158,11,0.65), transparent)',
+            }}
+          />
+          <div className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-amber-500 mb-2">
+            DIRECTOR&apos;S NOTE
+          </div>
+          <p className="text-neutral-600 dark:text-neutral-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto m-0">
+            Currently deepening my expertise in{' '}
+            <span className="text-amber-500 font-bold">React</span>,{' '}
+            <span className="text-amber-500 font-bold">TypeScript</span>, and modern web development
+            practices. Always eager to learn new tools and frameworks.
+          </p>
+        </div>
       </div>
     </section>
   );
